@@ -35,6 +35,8 @@
                     VerticalAlignment="Center"
                     Maximum="100"
                     Minimum="0"
+                    IsMoveToPointEnabled="True"
+                    ui:SliderHelper.IsMoveToPointOnDragEnabled="True"
                     Value="{Binding ViewModel.SimpleSliderValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=local:SliderPage}, Mode=TwoWay}" />
                 <Grid Grid.Column="1">
                     <StackPanel VerticalAlignment="Center">
