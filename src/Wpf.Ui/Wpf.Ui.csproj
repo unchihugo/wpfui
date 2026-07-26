@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <PackageId>WPF-UI</PackageId>
-    <Version>4.4.0-unchihugo</Version>
+    <PackageId>unchihugo.WPF-UI</PackageId>
+    <Version>4.4.0</Version>
     <TargetFrameworks>net10.0-windows</TargetFrameworks>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <Description>WPF UI provides the Fluent experience in your known and loved WPF framework. Intuitive design, themes, navigation and new immersive controls. All natively and effortlessly.</Description>
