@@ -307,6 +307,9 @@
                 <Setter Property="MinHeight" Value="104" />
                 <Setter Property="Template" Value="{StaticResource UiVerticalSlider}" />
             </Trigger>
+            <Trigger Property="IsMoveToPointEnabled" Value="True">
+                <Setter Property="controls:SliderHelper.IsMoveToPointOnDragEnabled" Value="True"/>
+            </Trigger>
         </Style.Triggers>
     </Style>
 

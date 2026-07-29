@@ -9,7 +9,7 @@ using System.Windows.Input;
 
 namespace Wpf.Ui.Controls;
 
-public class SliderHelper
+public class SliderHelper : DependencyObject
 {
     private static readonly MouseButtonEventHandler PreviewMouseLeftButtonDownHandler = Slider_PreviewMouseLeftButtonDown;
 
