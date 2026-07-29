@@ -23,6 +23,8 @@
         </Setter>
     </Style>
 
+    <QuarticEase x:Key="EaseOut" EasingMode="EaseOut" />
+
     <Style x:Key="UiSliderThumbStyle" TargetType="{x:Type Thumb}">
         <Setter Property="Height" Value="20" />
         <Setter Property="Width" Value="20" />
@@ -42,12 +44,91 @@
                         CornerRadius="16">
                         <Ellipse
                             x:Name="Ellipse"
-                            Width="12"
-                            Height="12"
+                            Width="10"
+                            Height="10"
                             Fill="{TemplateBinding Foreground}"
                             Stroke="Transparent"
-                            StrokeThickness="0" />
+                            StrokeThickness="0"
+                            RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform>
+                                <ScaleTransform x:Name="EllipseScale" ScaleX="1" ScaleY="1" />
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
                     </Border>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsDragging" Value="True">
+                            <Trigger.EnterActions>
+                                <StopStoryboard BeginStoryboardName="HoverIn" />
+                                <BeginStoryboard x:Name="DragIn" HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="EllipseScale" Storyboard.TargetProperty="ScaleX" To="0.8" Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="EllipseScale" Storyboard.TargetProperty="ScaleY" To="0.8" Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                        </Trigger>
+
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True" />
+                                <Condition Property="IsDragging" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Foreground" Value="{DynamicResource SliderThumbBackgroundPointerOver}" />
+                            <MultiTrigger.EnterActions>
+                                <StopStoryboard BeginStoryboardName="DragIn" />
+                                <StopStoryboard BeginStoryboardName="NormalIn" />
+                                <BeginStoryboard x:Name="HoverIn" HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="EllipseScale" Storyboard.TargetProperty="ScaleX" To="1.4" Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="EllipseScale" Storyboard.TargetProperty="ScaleY" To="1.4" Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                        </MultiTrigger>
+
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="False" />
+                                <Condition Property="IsDragging" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <MultiTrigger.EnterActions>
+                                <StopStoryboard BeginStoryboardName="HoverIn" />
+                                <StopStoryboard BeginStoryboardName="DragIn" />
+                                <BeginStoryboard x:Name="NormalIn" HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="EllipseScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="EllipseScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -130,10 +211,6 @@
                 <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
                 <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
             </Trigger>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="TrackBackground" Property="Background" Value="{DynamicResource SliderTrackFillPointerOver}" />
-                <Setter TargetName="Thumb" Property="Foreground" Value="{DynamicResource SliderThumbBackgroundPointerOver}" />
-            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -211,10 +288,6 @@
             <Trigger Property="TickPlacement" Value="Both">
                 <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
                 <Setter TargetName="BottomTick" Property="Visibility" Value="Visible" />
-            </Trigger>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="TrackBackground" Property="Background" Value="{DynamicResource SliderTrackFillPointerOver}" />
-                <Setter TargetName="Thumb" Property="Foreground" Value="{DynamicResource SliderThumbBackgroundPointerOver}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
