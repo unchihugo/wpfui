@@ -206,6 +206,11 @@
                         </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger SourceName="ExpanderToggleButton" Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ToggleButtonBorder" Property="Background" Value="{DynamicResource CardBackgroundPointerOver}" />
+                            <Setter TargetName="ToggleButtonBorder" Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+                            <Setter TargetName="ExpanderToggleButton" Property="Foreground" Value="{DynamicResource CardForegroundPointerOver}" />
+                        </Trigger>
                         <Trigger Property="IsExpanded" Value="True">
                             <!--  TODO: Update  -->
                             <Trigger.EnterActions>
