@@ -208,6 +208,12 @@ public static class SmoothScrollBehavior
             return;
         }
 
+        // ignore touch input
+        if (e.StylusDevice != null)
+        {
+            return;
+        }
+
         if (!_scrollDataTable.TryGetValue(scrollViewer, out ScrollData? data))
         {
             return;
