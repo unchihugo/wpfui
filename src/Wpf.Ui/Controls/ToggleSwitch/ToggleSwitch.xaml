@@ -20,6 +20,7 @@
     <Thickness x:Key="ToggleSwitchPadding">0,0,0,0</Thickness>
     <Thickness x:Key="ToggleSwitchBorderThemeThickness">1</Thickness>
     <Thickness x:Key="ToggleSwitchContentMargin">8,0,0,0</Thickness>
+    <QuarticEase x:Key="ToggleSwitchEaseOut" EasingMode="EaseOut" />
 
     <Style x:Key="DefaultUiToggleSwitchStyle" TargetType="{x:Type controls:ToggleSwitch}">
         <!--  Universal WPF UI focus  -->
@@ -100,7 +101,7 @@
                                 RadiusY="7"
                                 StrokeThickness="0">
                                 <Rectangle.RenderTransform>
-                                    <TranslateTransform X="-9" />
+                                    <TranslateTransform X="9" />
                                 </Rectangle.RenderTransform>
                             </Rectangle>
                         </Grid>
@@ -153,37 +154,41 @@
                                             Storyboard.TargetProperty="(Rectangle.Opacity)"
                                             From="1.0"
                                             To="0.0"
-                                            Duration="00:00:00.167" />
+                                            Duration="00:00:00.167" >
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                         <DoubleAnimation
                                             Storyboard.TargetName="ActiveToggleRectangle"
                                             Storyboard.TargetProperty="(Rectangle.Opacity)"
                                             From="0.0"
                                             To="1.0"
-                                            Duration="00:00:00.167" />
+                                            Duration="00:00:00.167" >
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                         <DoubleAnimation
                                             Storyboard.TargetName="ToggleEllipse"
                                             Storyboard.TargetProperty="(Rectangle.Opacity)"
                                             From="1.0"
                                             To="0.0"
-                                            Duration="00:00:00.167" />
+                                            Duration="00:00:00.167" >
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                         <DoubleAnimation
                                             Storyboard.TargetName="ActiveToggleEllipse"
                                             Storyboard.TargetProperty="(Rectangle.Opacity)"
                                             From="0.0"
                                             To="1.0"
-                                            Duration="00:00:00.167" />
-                                        <DoubleAnimation
-                                            Storyboard.TargetName="ToggleEllipse"
-                                            Storyboard.TargetProperty="(Rectangle.RenderTransform).(TranslateTransform.X)"
-                                            From="-9"
-                                            To="9"
-                                            Duration="00:00:00.167" />
-                                        <DoubleAnimation
-                                            Storyboard.TargetName="ActiveToggleEllipse"
-                                            Storyboard.TargetProperty="(Rectangle.RenderTransform).(TranslateTransform.X)"
-                                            From="-9"
-                                            To="9"
-                                            Duration="00:00:00.167" />
+                                            Duration="00:00:00.167" >
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -195,37 +200,41 @@
                                             Storyboard.TargetProperty="(Rectangle.Opacity)"
                                             From="0.0"
                                             To="1.0"
-                                            Duration="00:00:00.167" />
+                                            Duration="00:00:00.167" >
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                         <DoubleAnimation
                                             Storyboard.TargetName="ActiveToggleRectangle"
                                             Storyboard.TargetProperty="(Rectangle.Opacity)"
                                             From="1.0"
                                             To="0.0"
-                                            Duration="00:00:00.167" />
+                                            Duration="00:00:00.167" >
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                         <DoubleAnimation
                                             Storyboard.TargetName="ToggleEllipse"
                                             Storyboard.TargetProperty="(Rectangle.Opacity)"
                                             From="0.0"
                                             To="1.0"
-                                            Duration="00:00:00.167" />
+                                            Duration="00:00:00.167" >
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                         <DoubleAnimation
                                             Storyboard.TargetName="ActiveToggleEllipse"
                                             Storyboard.TargetProperty="(Rectangle.Opacity)"
                                             From="1.0"
                                             To="0.0"
-                                            Duration="00:00:00.167" />
-                                        <DoubleAnimation
-                                            Storyboard.TargetName="ToggleEllipse"
-                                            Storyboard.TargetProperty="(Rectangle.RenderTransform).(TranslateTransform.X)"
-                                            From="9"
-                                            To="-9"
-                                            Duration="00:00:00.167" />
-                                        <DoubleAnimation
-                                            Storyboard.TargetName="ActiveToggleEllipse"
-                                            Storyboard.TargetProperty="(Rectangle.RenderTransform).(TranslateTransform.X)"
-                                            From="9"
-                                            To="-9"
-                                            Duration="00:00:00.167" />
+                                            Duration="00:00:00.167" >
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.ExitActions>
@@ -268,37 +277,196 @@
                             <Setter TargetName="ContentPresenter" Property="Content" Value="{Binding OffContent, RelativeSource={RelativeSource TemplatedParent}}" />
                         </MultiTrigger>
 
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="ToggleEllipse" Property="Height" Value="14" />
-                            <Setter TargetName="ToggleEllipse" Property="Width" Value="14" />
-                            <Setter TargetName="ActiveToggleEllipse" Property="Height" Value="14" />
-                            <Setter TargetName="ActiveToggleEllipse" Property="Width" Value="14" />
-                        </Trigger>
-
+                        <!-- 1. Pressed & Unchecked State -->
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsPressed" Value="True" />
                                 <Condition Property="IsChecked" Value="False" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="ToggleEllipse" Property="Width" Value="17" />
-                            <Setter TargetName="ToggleEllipse" Property="RenderTransform">
-                                <Setter.Value>
-                                    <TranslateTransform X="-7.5" />
-                                </Setter.Value>
-                            </Setter>
+                            <MultiTrigger.EnterActions>
+                                <StopStoryboard BeginStoryboardName="PressedCheckedIn" />
+                                <StopStoryboard BeginStoryboardName="HoverIn" />
+                                <StopStoryboard BeginStoryboardName="NormalIn" />
+                                <BeginStoryboard x:Name="PressedUncheckedIn" HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <!-- ToggleEllipse expands and shifts left -->
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="Width" To="17" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="Height" To="14" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="-7.5" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+
+                                        <!-- Reset ActiveToggleEllipse -->
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="Width" To="12" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="Height" To="12" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="-9" Duration="0:0:0.167" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
                         </MultiTrigger>
 
+                        <!-- 2. Pressed & Checked State -->
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsPressed" Value="True" />
                                 <Condition Property="IsChecked" Value="True" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="ActiveToggleEllipse" Property="Width" Value="17" />
-                            <Setter TargetName="ActiveToggleEllipse" Property="RenderTransform">
-                                <Setter.Value>
-                                    <TranslateTransform X="7.5" />
-                                </Setter.Value>
-                            </Setter>
+                            <MultiTrigger.EnterActions>
+                                <StopStoryboard BeginStoryboardName="PressedUncheckedIn" />
+                                <StopStoryboard BeginStoryboardName="HoverIn" />
+                                <StopStoryboard BeginStoryboardName="NormalIn" />
+                                <BeginStoryboard x:Name="PressedCheckedIn" HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <!-- ActiveToggleEllipse expands and shifts right -->
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="Width" To="17" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="Height" To="14" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="7.5" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+
+                                        <!-- Reset ToggleEllipse -->
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="Width" To="12" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="Height" To="12" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="9" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                        </MultiTrigger>
+
+                        <!-- 3. Hovered State (Mouse Over, Not Pressed) -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True" />
+                                <Condition Property="IsPressed" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <MultiTrigger.EnterActions>
+                                <StopStoryboard BeginStoryboardName="PressedUncheckedIn" />
+                                <StopStoryboard BeginStoryboardName="PressedCheckedIn" />
+                                <StopStoryboard BeginStoryboardName="NormalIn" />
+                                <BeginStoryboard x:Name="HoverIn" HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="Width" To="14" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="Height" To="14" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="-9" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="Width" To="14" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="Height" To="14" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="9" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                        </MultiTrigger>
+
+                        <!-- 4. Normal State (Not Mouse Over, Not Pressed) -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="False" />
+                                <Condition Property="IsPressed" Value="False" />
+                            </MultiTrigger.Conditions>
+                            <MultiTrigger.EnterActions>
+                                <StopStoryboard BeginStoryboardName="PressedUncheckedIn" />
+                                <StopStoryboard BeginStoryboardName="PressedCheckedIn" />
+                                <StopStoryboard BeginStoryboardName="HoverIn" />
+                                <BeginStoryboard x:Name="NormalIn" HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="Width" To="12" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="Height" To="12" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ToggleEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="-9" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="Width" To="12" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="Height" To="12" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveToggleEllipse" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="9" Duration="0:0:0.167">
+                                            <DoubleAnimation.EasingFunction>
+                                                <StaticResource ResourceKey="ToggleSwitchEaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
                         </MultiTrigger>
 
                         <MultiTrigger>
