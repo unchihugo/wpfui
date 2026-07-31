@@ -1,6 +1,7 @@
 ## List of changes compared to upstream
 ### Controls changes:
-* Fixed a bug where the button's foreground colors are wrong in dark mode
+* Fixed a bug where `Button` foreground colors are wrong in dark mode
+* Add `DynamicScrollViewer` smooth scroll
 * `AutoSuggestBox` updates:
   * Include drop shadows around the suggestions list and match the rounded corners to WinUI
   * Clicking away from the AutoSuggestBox will now unfocus the text box
