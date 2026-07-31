@@ -1,9 +1,21 @@
 ## List of changes compared to upstream
+### Controls changes:
 * Fixed a bug where the button's foreground colors are wrong in dark mode
-* Updated AutoSuggestBox:
+* `AutoSuggestBox` updates:
   * Include drop shadows around the suggestions list and match the rounded corners to WinUI
   * Clicking away from the AutoSuggestBox will now unfocus the text box
   * Refocusing the text box will bring up the suggestions list instead of having to add/remove a letter for it to show up
+* `Slider` updates:
+  * Fix slider track left & right visual gap/inconsistency
+  * If IsMoveToPointEnabled is true: when clicking a random area on the slider track, the slider thumb will move to the pointer and allow for continuous dragging. Previously, clicking would not allow dragging after.
+  * Improve hover & click animations (to match WinUI more closely)
+* `ToggleSwitch` updates:
+  * Improve hover & click animations (to match WinUI more closely)
+* `CardExpander` updates:
+  * Adds missing CardExpander hover effects when the top-level toggle button is hovered over.
+* And more
+
+### Solution changes:
 * Removed samples from solution to decrease repository download size *(these are helpful, please retrieve them from upstream if you require them)*
 * Removed all supported .NET versions except for .NET 10 for improved building speed *(add them back in the .csproj files if you would like to use for an older version)*
 
